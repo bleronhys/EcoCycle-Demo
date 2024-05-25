@@ -136,7 +136,10 @@
         <p id="p">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
         <div class="email-signup">
             
-            <button>Join Waitlist</button>
+        <a href="http://localhost/ECOCYCLE/SEEUHACK/ReportPolution.php">
+  <button>Report Polution</button>
+</a>
+
         </div>
     </main>
       </div>
@@ -180,8 +183,8 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <section id="team" class="team pt-0">
     <div class="container" data-aos="fade-up">
         <div class="section-header">
-            <span>Our Team</span>
-            <h2>Our Team</h2>
+            <span>Our Volunteers</span>
+            <h2>Our Volunteers</h2>
         </div>
         <div class="row" data-aos="fade-up" data-aos-delay="100">
             <?php foreach ($volunteers as $volunteer): ?>

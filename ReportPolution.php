@@ -106,16 +106,11 @@
         border: 0;
     }
 
-
     @media only screen and (max-width: 600px) {
       .form-image{
         display: none;
       }
     }
-
-
-
-
   </style>
 </head>
 
@@ -125,7 +120,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
-      <a href="index.html" class="logo d-flex align-items-center">
+      <a href="index.php" class="logo d-flex align-items-center">
         <h1>Ecocycle Solutions</h1>
       </a>
 
@@ -162,7 +157,7 @@
       <nav>
         <div class="container">
           <ol>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li>Report Pollution</li>
           </ol>
         </div>
@@ -207,7 +202,7 @@
     <div class="container">
       <div class="row gy-4">
         <div class="col-lg-5 col-md-12 footer-info">
-          <a href="index.html" class="logo d-flex align-items-center">
+          <a href="index.php" class="logo d-flex align-items-center">
             <span>Ecocycle Solutions</span>
           </a>
           <p>EcoCycle Solutions is your trusted partner in sustainable living. Our platform is dedicated to providing innovative eco-friendly solutions that empower individuals and communities to make positive environmental changes.</p>
@@ -222,7 +217,7 @@
         <div class="col-lg-2 col-6 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="about.html">About us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="pricing.html">Donate</a></li>
@@ -289,3 +284,54 @@
 </body>
 
 </html>
+
+<?php
+// Database connection details
+$server = "localhost";
+$username = "root";
+$password = "";
+$dbname = "seeu-hack";
+
+// Create connection
+$conn = new mysqli($server, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $conn->real_escape_string($_POST['name']);
+    $surname = $conn->real_escape_string($_POST['surname']);
+    $email = $conn->real_escape_string($_POST['email']);
+    $phone_number = $conn->real_escape_string($_POST['phone_number']);
+    $description = $conn->real_escape_string($_POST['description']);
+    $location = $conn->real_escape_string($_POST['location']);
+    $report_date = $conn->real_escape_string($_POST['report_date']);
+    $report_time = $conn->real_escape_string($_POST['report_time']);
+
+    // Handling file upload
+    if (isset($_FILES['picture']) && $_FILES['picture']['error'] == 0) {
+        $target_dir = "uploads/";
+        $target_file = $target_dir . basename($_FILES["picture"]["name"]);
+        if (move_uploaded_file($_FILES["picture"]["tmp_name"], $target_file)) {
+            $picture = $target_file;
+        } else {
+            $picture = null;
+        }
+    } else {
+        $picture = null;
+    }
+
+    $sql = "INSERT INTO reports (name, surname, email, phone_number, picture, description, location, report_date, report_time)
+            VALUES ('$name', '$surname', '$email', '$phone_number', '$picture', '$description', '$location', '$report_date', '$report_time')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "New record created successfully";
+    } else {
+        echo "Error: " . $sql . "<br>" . $conn->error;
+    }
+
+    $conn->close();
+}
+?>

@@ -149,7 +149,6 @@
                                 <th>Card Type</th>
                                 <th>Expiry Date</th>
                                 <th>CVV</th>
-                                <th>Identity</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -177,7 +176,6 @@
                                     echo "<td>" . $row['card_type'] . "</td>";
                                     echo "<td>" . $row['exp_date'] . "</td>";
                                     echo "<td>" . $row['cvv'] . "</td>";
-                                    echo "<td>" . $row['identity'] . "</td>";
                                     echo "</tr>";
                                 }
                             } else {
