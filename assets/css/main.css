@@ -357,7 +357,7 @@ section {
 
   .navbar .get-a-quote,
   .navbar .get-a-quote:focus {
-    background: #3a5a40;
+    background: #12372A;
     padding: 8px 20px;
     margin-left: 30px;
     border-radius: 4px;
@@ -502,7 +502,7 @@ section {
 
   .navbar .get-a-quote,
   .navbar .get-a-quote:focus {
-    background: var(--color-primary);
+    background: #3a8c6f;
     padding: 8px 20px;
     border-radius: 4px;
     margin: 15px;
@@ -512,7 +512,7 @@ section {
   .navbar .get-a-quote:hover,
   .navbar .get-a-quote:focus:hover {
     color: #fff;
-    background: rgba(52, 78, 65, 0.8);
+    background-color: #2e7e62;
   }
 
   .navbar .dropdown ul,
@@ -2269,46 +2269,6 @@ p{
 }
 /*#endregion Alert*/  
 
-#main1 {
-  text-align: center;
-  padding: 100px 20px;
-  background: url('assets/img/mainPhoto1');
-}
-
-#h1 {
-  font-size: 3em;
-  margin-bottom: 20px;
-  color: white;
-}
-
-#p {
-  font-size: 1.2em;
-  margin-bottom: 40px;
-  color: white;
-}
-
-.email-signup {
-  display: inline-block;
-  position: relative;
-}
-
-.email-signup input {
-  padding: 10px 15px;
-  border-radius: 25px 0 0 25px;
-  border: none;
-  outline: none;
-  font-size: 1em;
-}
-
-.email-signup button {
-  background-color: #00cc44;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 0 25px 25px 0;
-  cursor: pointer;
-  font-size: 1em;
-}
 
 
 

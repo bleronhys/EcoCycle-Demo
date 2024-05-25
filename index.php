@@ -39,7 +39,69 @@
 
 
   <style>
-   
+      *{
+        color: #FBFADA !important;
+      }
+   #main1 {
+  text-align: center;
+  padding: 100px 20px;
+  background: url('mainPHoto1.jpg');
+  background-repeat: no-repeat;
+  height: 100vh;
+}
+
+#h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: #FBFADA;
+  margin-top: 200px;
+}
+
+#p {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: #FBFADA;
+}
+
+.email-signup {
+  display: inline-block;
+  position: relative;
+}
+
+.email-signup input {
+  padding: 10px 15px;
+  border-radius: 25px 0 0 25px;
+  border: none;
+  outline: none;
+  font-size: 1em;
+}
+
+.email-signup button {
+  background-color: #12372A;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px 25px 25px 25px;
+  cursor: pointer;
+  width: 180px;
+  font-size: 1em;
+}
+
+.email-signup button:hover{
+  background-color: #436850;
+  transition: all 0.5s ease-in-out;
+}
+.get-a-quote{
+  background-color: #12372A;
+}
+.get-a-quote:hover{
+  background-color: #436850 !important;
+  transition: all 0.5s ease-in-out !important ;
+} 
+
+
+
+
   </style>
 </head>
 
@@ -61,7 +123,7 @@
     <li><a href="services.html">Services</a></li>
     <li><a href="pricing.html">Donate</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li><a class="get-a-quote" href="volunteer.php">Become a Volunteer</a></li>
+    <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
     <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #63E6BE;"></i></a></li>
 </ul>
  </nav><!-- .navbar -->
@@ -74,13 +136,13 @@
         <h1 id="h1">Building Next Gen Ecosystem</h1>
         <p id="p">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
         <div class="email-signup">
-            <input type="email" placeholder="Email Address">
+            
             <button>Join Waitlist</button>
         </div>
     </main>
       </div>
     </div>
-  </section><!-- End Hero Section -->
+ 
 
   <main id="main">
     
