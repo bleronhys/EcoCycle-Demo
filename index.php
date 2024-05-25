@@ -39,15 +39,19 @@
 
 
   <style>
-      *{
-        color: #FBFADA !important;
-      }
+    
    #main1 {
   text-align: center;
   padding: 100px 20px;
   background: url('mainPHoto1.jpg');
   background-repeat: no-repeat;
   height: 100vh;
+  color: #FBFADA !important;
+}
+#header ul li a, h1{
+  color: #FBFADA !important;
+
+  
 }
 
 #h1 {
@@ -85,6 +89,7 @@
   cursor: pointer;
   width: 180px;
   font-size: 1em;
+  color: #FBFADA !important;
 }
 
 .email-signup button:hover{
@@ -155,7 +160,7 @@
 
         <div class="row gy-4">
           <div class="col-lg-6 position-relative align-self-start order-lg-last order-first">
-            <img src="assets/img/thumbnail.jpg" class="img-fluid" alt="">
+            <img src="assets/img/thumbnail.jpg" class="img-fluid" alt="" style="border-radius: 25px 25px;">
             <a href="https://www.youtube.com/watch?v=Gv9EkUXPHBo" class="glightbox play-btn"></a>
           </div>
           <div class="col-lg-6 content order-last  order-lg-first">
@@ -187,8 +192,8 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="row" data-aos="fade-up" data-aos-delay="100">
             <?php foreach ($volunteers as $volunteer): ?>
             <div class="col-lg-4 col-md-6 d-flex">
-                <div class="member">
-                    <img src="<?php echo $volunteer['image']; ?>" class="img-fluid w-100" alt="">
+                <div class="member" style="border-radius: 25px 25px;">
+                    <img src="<?php echo $volunteer['image']; ?>" class="img-fluid w-100" alt="" style="border-radius: 25px 25px 0px 0px;">
                     <div class="member-content">
                         <h4><?php echo $volunteer['name'] . ' ' . $volunteer['surname']; ?></h4>
                         <span><?php echo $volunteer['profession']; ?></span>
@@ -325,13 +330,12 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-1">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-1" style="border-radius: 25px 25px 0px 0px;">
                     What are the key benefits of transitioning to a green future?
                   </button>
                 </h3>
                 <div id="faq-content-1" class="accordion-collapse collapse" data-bs-parent="#faqlist">
-                  <div class="accordion-body">
+                  <div class="accordion-body" style="border-radius: 0px 0px 25px 25px;">
                     Transitioning to a green future brings numerous benefits, including reduced carbon emissions leading to mitigated climate change, improved air and water quality, enhanced public health, and the creation of new green job opportunities in sustainable industries.
                   </div>
                 </div>
@@ -339,27 +343,25 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-2">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-2" style="border-radius: 25px 25px 0px 0px;">
                     How can individuals contribute to building a green future?
                   </button>
                 </h3>
                 <div id="faq-content-2" class="accordion-collapse collapse" data-bs-parent="#faqlist">
-                  <div class="accordion-body">
+                  <div class="accordion-body" style="border-radius: 0px 0px 25px 25px;">
                     Individuals can contribute in various ways, such as adopting energy-efficient practices at home, using public transportation or cycling instead of driving, reducing waste by recycling and composting, supporting renewable energy initiatives, and advocating for sustainable policies in their communities.
                   </div>
                 </div>
               </div><!-- # Faq item-->
 
-              <div class="accordion-item">
+              <div class="accordion-item">  
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-3">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-3" style="border-radius: 25px 25px 0px 0px;">
                     What are some innovative technologies driving the green future movement?
                   </button>
                 </h3>
                 <div id="faq-content-3" class="accordion-collapse collapse" data-bs-parent="#faqlist">
-                  <div class="accordion-body">
+                  <div class="accordion-body" style="border-radius: 0px 0px 25px 25px;">
                     Several innovative technologies are driving the green future movement, including solar and wind energy technologies for renewable power generation, advancements in battery storage for storing renewable energy, electric vehicles for transportation, sustainable agriculture practices like vertical farming and hydroponics, and advancements in green building materials for eco-friendly construction.
                   </div>
                 </div>
@@ -367,14 +369,12 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-4">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-4" style="border-radius: 25px 25px 0px 0px;">
                     What role do governments play in shaping a green future?
                   </button>
                 </h3>
                 <div id="faq-content-4" class="accordion-collapse collapse" data-bs-parent="#faqlist">
-                  <div class="accordion-body">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <div class="accordion-body" style="border-radius: 0px 0px 25px 25px;">
                     Governments play a crucial role in shaping a green future by implementing policies and regulations that promote renewable energy adoption, incentivize sustainable practices in industries, invest in green infrastructure projects, and set emission reduction targets to combat climate change. Additionally, governments can foster international cooperation and agreements to address global environmental challenges.
                   </div>
                 </div>
@@ -382,13 +382,12 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-5">
-                    <i class="bi bi-question-circle question-icon"></i>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-5" style="border-radius: 25px 25px 0px 0px;">
                     What are some challenges hindering the transition to a green future?
                   </button>
                 </h3>
                 <div id="faq-content-5" class="accordion-collapse collapse" data-bs-parent="#faqlist">
-                  <div class="accordion-body">
+                  <div class="accordion-body" style="border-radius: 0px 0px 25px 25px;">
                     Despite the momentum towards a green future, several challenges remain, including the dependence on fossil fuels, resistance from vested interests in traditional industries, lack of sufficient investment in green technologies, inadequate infrastructure for renewable energy distribution, and socio-economic disparities that may hinder equitable access to green solutions. Overcoming these challenges requires concerted efforts from governments, businesses, and individuals worldwide.
                   </div>
                 </div>
@@ -405,11 +404,11 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer" class="footer">
+  <footer id="footer" class="footer" style="display: flex;flex-direction:column; justify-content:center;align-items:center;height:45vh;background-color:#12372A;">
 
-    <div class="container">
+    <div class="container mt-5">
       <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-info">
+        <div class="col-lg-5 col-md-12 footer-info" style="margin-left: 150px;">
           <a href="index.html" class="logo d-flex align-items-center">
             <span>Ecocycle Solutions</span>
           </a>
@@ -422,16 +421,7 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
           </div>
         </div>
   
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Useful Links</h4>
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
-          </ul>
-        </div>
+        
   
         <div class="col-lg-2 col-6 footer-links">
           <h4>Our Services</h4>
@@ -457,15 +447,11 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
       </div>
     </div>
   
-    <div class="container mt-4">
+    <div class="container mt-1">
       <div class="copyright">
         &copy; Copyright <strong><span>Ecocycle Solutions</span></strong>. All Rights Reserved
       </div>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/ -->
       </div>
     </div>
   
