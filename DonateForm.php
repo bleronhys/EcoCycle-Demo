@@ -1,3 +1,4 @@
+donate 
 <?php
 include 'config.php';
 
@@ -11,14 +12,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $card_type = $_POST['card_type'];
     $exp_date = $_POST['exp_date'];
     $cvv = $_POST['cvv'];
-    $identity = $_POST['identity'];
 
-    if (empty($name) || empty($surname) || empty($card_number) || empty($card_type) || empty($exp_date) || empty($cvv) || empty($identity)) {
+    if (empty($name) || empty($surname) || empty($card_number) || empty($card_type) || empty($exp_date) || empty($cvv)) {
         $errors[] = "Please fill in all the required fields.";
     } else {
         try {
-            $sql = "INSERT INTO donate (name, surname, card_number, card_type, exp_date, cvv, identity) 
-                    VALUES (:name, :surname, :card_number, :card_type, :exp_date, :cvv, :identity)";
+            $sql = "INSERT INTO donate (name, surname, card_number, card_type, exp_date, cvv) 
+                    VALUES (:name, :surname, :card_number, :card_type, :exp_date, :cvv)";
             $stmt = $connect->prepare($sql);
             $stmt->bindParam(':name', $name);
             $stmt->bindParam(':surname', $surname);
@@ -26,7 +26,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->bindParam(':card_type', $card_type);
             $stmt->bindParam(':exp_date', $exp_date);
             $stmt->bindParam(':cvv', $cvv);
-            $stmt->bindParam(':identity', $identity);
 
             if ($stmt->execute()) {
                 $success_message = "Your Payment was successful";
@@ -64,9 +63,115 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="Eco Style (1).png" rel="icon">
 
     <style>
-        header a {
-            text-decoration: none !important;
+        body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.cardDonate {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.leftside {
+    flex: 1;
+    background: url('assets/img/reppol.jpg') no-repeat center center/cover;
+}
+
+.rightside {
+    flex: 1;
+    padding: 40px;
+}
+
+.rightside h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.rightside p {
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.inputbox {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.expcvv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exp_date {
+    margin-left: 10px;
+}
+
+.expcvv_text, .expcvv_text2 {
+    flex: 1;
+    margin-right: 0px;
+}
+
+.inputbox[type="date"], .inputbox[type="password"] {
+    flex: 2;
+}
+
+
+
+.button {
+    background: #436850;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.button:hover {
+    background: #ADBC9F;
+}
+
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
         }
+
     </style>
 </head>
 <body>
@@ -93,53 +198,48 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </header><!-- End Header -->
 
     <div class="mainscreen" data-aos="fade-up">
-        <div class="cardDonate">
-            <div class="leftside">
-                <img src="assets/img/tree.png" class="product" alt="Tree">
-            </div>
-            <div class="rightside">
-                <?php if (!empty($errors)): ?>
-                    <div class="alert alert-danger">
-                        <?php foreach ($errors as $error): ?>
-                            <p><?php echo $error; ?></p>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
-
-                <?php if (!empty($success_message)): ?>
-                    <div class="alert alert-success">
-                        <p><?php echo $success_message; ?></p>
-                    </div>
-                <?php endif; ?>
-
-                <form action="DonateForm.php" method="post">
-                    <br><br>
-                    <h1></h1>
-                    <h2>Payment Information</h2>
-                    <p>Name</p>
-                    <input type="text" class="inputbox" name="name">
-                    <p>Surname</p>
-                    <input type="text" class="inputbox" name="surname">
-                    <p>Card Number</p>
-                    <input type="number" class="inputbox" name="card_number" id="card_number">
-                    <p>Card Type</p>
-                    <select class="inputbox" name="card_type" id="card_type">
-                        <option value="">--Select a Card Type--</option>
-                        <option value="Visa">Visa</option>
-                        <option value="RuPay">RuPay</option>
-                        <option value="MasterCard">MasterCard</option>
-                    </select>
-                    <div class="expcvv">
-                        <p class="expcvv_text">Expiry</p>
-                        <input type="date" class="inputbox" name="exp_date" id="exp_date">
-                        <p class="expcvv_text2">CVV</p>
-                        <input type="password" class="inputbox" name="cvv" id="cvv">
-                    </div>
-                    <button type="submit" class="button" onclick="return checkInputs()">CheckOut</button>
-                </form>
-            </div>
-        </div>
+    <div class="cardDonate">
+    <div class="leftside">
+        <!-- <img src="assets/img/tree.png" class="product" alt="Tree"> -->
     </div>
+    <div class="rightside">
+        <?php if (!empty($errors)): ?>
+            <div class="alert alert-danger">
+                <?php foreach ($errors as $error): ?>
+                    <p><?php echo $error; ?></p>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (!empty($success_message)): ?>
+            <div class="alert alert-success">
+                <p><?php echo $success_message; ?></p>
+            </div>
+        <?php endif; ?>
+
+        <form action="DonateForm.php" method="post">
+            <br><br>
+            <h1></h1>
+            <h2>Payment Information</h2>
+            <input type="text" class="inputbox" name="name" placeholder="Name" required>
+            <input type="text" class="inputbox" name="surname" placeholder="Surname" required>
+            <input type="number" class="inputbox" name="card_number" id="card_number" placeholder="Card Number" required>
+            <select class="inputbox" name="card_type" id="card_type" required>
+                <option value="">--Select a Card Type--</option>
+                <option value="Visa">Visa</option>
+                <option value="RuPay">RuPay</option>
+                <option value="MasterCard">MasterCard</option>
+            </select>
+            <p class="expcvv_text">Expiry</p>
+            <div class="expcvv">
+                <input type="date" class="inputbox" name="exp_date" id="exp_date" required> 
+                <input type="password" class="inputbox" name="cvv" id="cvv" placeholder="CVV" required>
+            </div>
+            <button type="submit" class="button" onclick="return checkInputs()">Donate</button>
+        </form>
+    </div>
+</div>
+
 
     <!-- Vendor JS Files -->
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -164,20 +264,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 }
             }
 
-            var identity = document.getElementsByName('identity');
-            var identityChecked = false;
-            for (var i = 0; i < identity.length; i++) {
-                if (identity[i].checked) {
-                    identityChecked = true;
-                    break;
-                }
-            }
-
-            if (!isValid || !identityChecked) {
+            if (!isValid) {
                 alert('Please fill in all the required fields.');
                 return false;  // Prevent form submission
             } else {
-                alert('Your Payment was successful');
                 return true;  // Allow form submission
             }
         }
