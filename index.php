@@ -36,6 +36,11 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+
+
+  <style>
+   
+  </style>
 </head>
 
 <body>
@@ -45,8 +50,6 @@
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
         <h1>Ecocycle Solutions</h1>
       </a>
 
@@ -55,70 +58,26 @@
       <nav id="navbar" class="navbar">
       <ul>
     <li><a href="index.php" class="active">Home</a></li>
-    <li><a href="about.html">About</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="pricing.html">Donate</a></li>
     <li><a href="contact.html">Contact</a></li>
     <li><a class="get-a-quote" href="volunteer.php">Become a Volunteer</a></li>
-    <li><a href="AdminSignup.php"><img src="admin_icon.png" alt="Admin" style="width: 20px; height: 20px;"></a></li>
+    <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #63E6BE;"></i></a></li>
 </ul>
-
-      </nav><!-- .navbar -->
-
-    </div>
+ </nav><!-- .navbar -->
+ </div>
   </header><!-- End Header -->
   <!-- End Header -->
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="hero d-flex align-items-center">
-    <div class="container">
-      <div class="row gy-4 d-flex justify-content-between">
-        <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
-          <h2 data-aos="fade-up">Welcome to EcoCycle Solutions, your gateway to a greener future!</h2>
-          <p data-aos="fade-up" data-aos-delay="100">Whether you're a homeowner looking to reduce your carbon footprint, a business seeking to implement green initiatives, or a government agency striving to meet sustainability goals, EcoCycle Solutions is here to support you every step of the way.
-          </p>
 
-
-          
-
-          <div class="row gy-4" data-aos="fade-up" data-aos-delay="400">
-
-            <div class="col-lg-3 col-6">
-              <div class="stats-item text-center w-100 h-100">
-                <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Clients</p>
-              </div>
-            </div><!-- End Stats Item -->
-
-            
-            <div class="col-lg-3 col-6">
-              <div class="stats-item text-center w-100 h-100">
-                <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Projects</p>
-              </div>
-            </div><!-- End Stats Item -->
-
-            <div class="col-lg-3 col-6">
-              <div class="stats-item text-center w-100 h-100">
-                <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Support</p>
-              </div>
-            </div><!-- End Stats Item -->
-
-            <div class="col-lg-3 col-6">
-              <div class="stats-item text-center w-100 h-100">
-                <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Workers</p>
-              </div>
-            </div><!-- End Stats Item -->
-
-          </div>
+  <main id="main1">
+        <h1 id="h1">Building Next Gen Ecosystem</h1>
+        <p id="p">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        <div class="email-signup">
+            <input type="email" placeholder="Email Address">
+            <button>Join Waitlist</button>
         </div>
-
-        <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out">
-          <img src="assets/img/earthHand.png" class="img-fluid mb-3 mb-lg-0 sm-display-none" alt="" id="fotoja" style="position: absolute;right: -110px;">
-        </div>
-
+    </main>
       </div>
     </div>
   </section><!-- End Hero Section -->
@@ -466,7 +425,7 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
-
+  <script src="https://kit.fontawesome.com/d1559963c4.js" crossorigin="anonymous"></script>
 </body>
 
 </html>

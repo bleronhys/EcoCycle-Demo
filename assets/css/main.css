@@ -2246,6 +2246,7 @@ p{
   margin:8px; 
 }
 
+
 #dialogbox > div > #dialogboxhead{ 
   background: rgb(0, 77, 70); 
   font-size:19px; 
@@ -2268,6 +2269,51 @@ p{
 }
 /*#endregion Alert*/  
 
+#main1 {
+  text-align: center;
+  padding: 100px 20px;
+  background: url('assets/img/mainPhoto1');
+}
+
+#h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: white;
+}
+
+#p {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.email-signup {
+  display: inline-block;
+  position: relative;
+}
+
+.email-signup input {
+  padding: 10px 15px;
+  border-radius: 25px 0 0 25px;
+  border: none;
+  outline: none;
+  font-size: 1em;
+}
+
+.email-signup button {
+  background-color: #00cc44;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+
+
+
+
 
 
 @media (max-width: 600px) {
@@ -2275,3 +2321,5 @@ p{
     display:  none;
   }
 }
+
+
