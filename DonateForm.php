@@ -45,6 +45,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <title>Ecocycle Solutions</title>
     <link rel="stylesheet" href="assets/css/main.css">
+    
+    
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,6 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <link href="Eco Style (1).png" rel="icon">
+    
 
     <style>
         body {
@@ -172,30 +175,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border: 0;
         }
 
+.get-a-quote{
+  background-color: #12372A;
+}
+.get-a-quote:hover{
+  background-color: #436850 !important;
+  transition: all 0.5s ease-in-out !important ;
+} 
+
     </style>
 </head>
 <body>
+        <!-- ======= Header ======= -->
+ <header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
-    <!-- ======= Header ======= -->
-    <header id="header" class="header d-flex align-items-center fixed-top" style="background-color: #588157 !important; height: 70px; text-decoration: none !important;">
-        <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
-            <a href="index.html" class="logo d-flex align-items-center">
-                <h1>Ecocycle Solutions</h1>
-            </a>
-            <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
-            <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
-            <nav id="navbar" class="navbar">
-                <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="pricing.html">Donate</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a class="get-a-quote" href="get-a-quote.html">Feedback</a></li>
-                </ul>
-            </nav><!-- .navbar -->
-        </div>
-    </header><!-- End Header -->
+    <a href="index.php" class="logo d-flex align-items-center">
+      <h1>Ecocycle Solutions</h1>
+    </a>
+
+    <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
+    <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
+    <nav id="navbar" class="navbar">
+    <ul>
+  <li><a href="index.php">Home</a></li>
+  <li><a href="services.html" class="active">Services</a></li>
+  <li><a href="pricing.html">Donate</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
+  <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
+</ul>
+</nav><!-- .navbar -->
+</div>
+</header><!-- End Header -->
+<!-- End Header -->
+    
 
     <div class="mainscreen" data-aos="fade-up">
     <div class="cardDonate">

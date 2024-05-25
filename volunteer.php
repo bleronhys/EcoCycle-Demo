@@ -115,6 +115,14 @@
             border: 0;
         }
 
+        .get-a-quote{
+  background-color: #12372A;
+}
+.get-a-quote:hover{
+  background-color: #436850 !important;
+  transition: all 0.5s ease-in-out !important ;
+} 
+
     </style>
 
 
@@ -124,7 +132,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
-      <a href="index.html" class="logo d-flex align-items-center">
+      <a href="index.php" class="logo d-flex align-items-center">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
         <h1>Ecocycle Solutions</h1>
@@ -135,11 +143,11 @@
       <nav id="navbar" class="navbar">
         <ul>
           <li><a href="index.php">Home</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="pricing.html">Donate</a></li>
           <li><a href="contact.html">Contact</a></li>
-    <li><a class="get-a-quote" href="volunteer.php">Become a Volunteer</a></li>
+    <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
+    <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
         </ul>
       </nav><!-- .navbar -->
 
@@ -241,8 +249,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Volunteer Form</title>
 </head>
 <body>
-<div class="form-container">
-        <div class="form-card">
+<div class="form-container" >
+        <div class="form-card" style="border-radius: 35px;">
             <div class="form-image"></div>
             <div class="form-content">
                 <h2>Volunteer Form</h2>
@@ -270,7 +278,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer" class="footer">
+  <footer id="footer" class="footer" style="background-color: #12372A;">
 
     <div class="container">
       <div class="row gy-4">
