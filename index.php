@@ -50,8 +50,6 @@
 }
 #header ul li a, h1{
   color: #FBFADA !important;
-
-  
 }
 
 #h1 {
@@ -103,10 +101,6 @@
   background-color: #436850 !important;
   transition: all 0.5s ease-in-out !important ;
 } 
-
-
-
-
   </style>
 </head>
 
@@ -129,7 +123,7 @@
     <li><a href="pricing.html">Donate</a></li>
     <li><a href="contact.html">Contact</a></li>
     <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
-    <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #63E6BE;"></i></a></li>
+    <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
 </ul>
  </nav><!-- .navbar -->
  </div>
@@ -142,10 +136,7 @@
         <p id="p">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
         <div class="email-signup">
             
-        <a href="http://localhost/ECOCYCLE/SEEUHACK/ReportPolution.php">
-  <button>Report Pollution</button>
-</a>
-
+            <button>Join Waitlist</button>
         </div>
     </main>
       </div>
@@ -162,11 +153,11 @@
       <div class="container" data-aos="fade-up">
 
         <div class="row gy-4">
-          <div class="col-lg-6 position-relative align-self-start order-lg-last order-first">
+          <div class="col-lg-6 position-relative align-self-start order-lg-last order-first mb-sm-1">
             <img src="assets/img/thumbnail.jpg" class="img-fluid" alt="" style="border-radius: 25px 25px;">
             <a href="https://www.youtube.com/watch?v=Gv9EkUXPHBo" class="glightbox play-btn"></a>
           </div>
-          <div class="col-lg-6 content order-last  order-lg-first">
+          <div class="col-lg-6 content order-last  order-lg-first mt-sm-0">
             <h3>About Us</h3>
             <p>
               At EcoCycle Solutions, we're passionate about pioneering sustainable solutions for a healthier planet. We understand the pressing need to address environmental challenges, and that's why we've dedicated ourselves to developing innovative technologies and strategies that pave the way for a cleaner, more sustainable world.
@@ -407,11 +398,11 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer" class="footer" style="display: flex;flex-direction:column; justify-content:center;align-items:center;height:45vh;background-color:#12372A;">
+  <footer id="footer" class="footer" style="background-color: #12372A;">
 
-    <div class="container mt-5">
+    <div class="container">
       <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-info" style="margin-left: 150px;">
+        <div class="col-lg-5 col-md-12 footer-info">
           <a href="index.html" class="logo d-flex align-items-center">
             <span>Ecocycle Solutions</span>
           </a>
@@ -424,7 +415,16 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
           </div>
         </div>
   
-        
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
   
         <div class="col-lg-2 col-6 footer-links">
           <h4>Our Services</h4>
@@ -450,11 +450,15 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
       </div>
     </div>
   
-    <div class="container mt-1">
+    <div class="container mt-4">
       <div class="copyright">
         &copy; Copyright <strong><span>Ecocycle Solutions</span></strong>. All Rights Reserved
       </div>
       <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/ -->
       </div>
     </div>
   

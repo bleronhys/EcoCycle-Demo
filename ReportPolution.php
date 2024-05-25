@@ -39,7 +39,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
         padding: 20px;
     }
 
@@ -106,6 +105,17 @@
         clip: rect(0, 0, 0, 0);
         border: 0;
     }
+
+
+    @media only screen and (max-width: 600px) {
+      .form-image{
+        display: none;
+      }
+    }
+
+
+
+
   </style>
 </head>
 
@@ -159,7 +169,7 @@
       </nav>
     </div><!-- End Breadcrumbs -->
 
-    <div class="form-container">
+    <div class="form-container h-100">
       <div class="form-card">
         <div class="form-image"></div>
         <div class="form-content">
