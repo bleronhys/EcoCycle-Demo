@@ -37,6 +37,86 @@
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
 </head>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+        }
+
+        .form-content {
+            padding: 40px;
+            flex: 1;
+        }
+
+        .form-image {
+            flex: 1;
+            background: url('assets/img/reppol.jpg') no-repeat center center/cover;
+        }
+
+        .form-content h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .form-content label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-content input,
+        .form-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+
+        .form-content input[type="submit"] {
+            background: #436850;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .form-content input[type="submit"]:hover {
+            background: #ADBC9F;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+    </style>
+
 
 <body>
 
@@ -161,21 +241,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Volunteer Form</title>
 </head>
 <body>
-    <h2>Volunteer Form</h2>
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" enctype="multipart/form-data">
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" required><br><br>
-        <label for="surname">Surname:</label><br>
-        <input type="text" id="surname" name="surname" required><br><br>
-        <label for="profession">Profession:</label><br>
-        <input type="text" id="profession" name="profession" required><br><br>
-        <label for="quote">Quote:</label><br>
-        <textarea id="quote" name="quote" rows="4" cols="50" required></textarea><br><br>
-        <label for="image">Select image to upload:</label><br>
-        <input type="file" name="image" id="image" required><br><br>
-        <input type="submit" value="Submit" name="submit">
-    </form>
+<div class="form-container">
+        <div class="form-card">
+            <div class="form-image"></div>
+            <div class="form-content">
+                <h2>Volunteer Form</h2>
+                <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" enctype="multipart/form-data">
+                    <label for="name" class="sr-only">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Name" required>
+                    <label for="surname" class="sr-only">Surname:</label>
+                    <input type="text" id="surname" name="surname" placeholder="Surname" required>
+                    <label for="profession" class="sr-only">Profession:</label>
+                    <input type="text" id="profession" name="profession" placeholder="Profession" required>
+                    <label for="quote" class="sr-only">Quote:</label>
+                    <textarea id="quote" name="quote" rows="4" required placeholder="Write your Quote"></textarea>
+                    <label for="image" class="sr-only">Select image to upload:</label>
+                    <input type="file" name="image" id="image" required>
+                    <input type="submit" value="Submit" placeholder="Submit" name="submit">
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>
 
 
