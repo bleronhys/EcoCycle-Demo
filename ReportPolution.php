@@ -1,76 +1,281 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Report Pollution</title>
-</head>
-<body>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-<h2>Report Pollution Form</h2>
+  <title>Report Pollution - Ecocycle Solutions</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
 
-<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" enctype="multipart/form-data">
-    <label for="name">Name:</label><br>
-    <input type="text" id="name" name="name" required><br>
-    <label for="surname">Surname:</label><br>
-    <input type="text" id="surname" name="surname" required><br>
-    <label for="email">Email:</label><br>
-    <input type="email" id="email" name="email" required><br>
-    <label for="phone_number">Phone Number:</label><br>
-    <input type="text" id="phone_number" name="phone_number" required><br>
-    <label for="picture">Picture:</label><br>
-    <input type="file" id="picture" name="picture"><br>
-    <label for="description">Description:</label><br>
-    <textarea id="description" name="description" rows="4" cols="50"></textarea><br>
-    <label for="location">Location:</label><br>
-    <input type="text" id="location" name="location"><br>
-    <label for="report_date">Report Date:</label><br>
-    <input type="date" id="report_date" name="report_date" required><br>
-    <label for="report_time">Report Time:</label><br>
-    <input type="time" id="report_time" name="report_time" required><br><br>
-    <input type="submit" value="Submit">
-</form>
+  <!-- Favicons -->
+  <link href="Eco Style (1).png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-<?php
-include 'config.php'; // Include your database connection configuration
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST['name'];
-    $surname = $_POST['surname'];
-    $email = $_POST['email'];
-    $phone_number = $_POST['phone_number'];
-    $description = $_POST['description'];
-    $location = $_POST['location'];
-    $report_date = $_POST['report_date'];
-    $report_time = $_POST['report_time'];
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-    // Create uploads directory if it doesn't exist
-    $upload_dir = __DIR__ . '/uploads/';
-    if (!file_exists($upload_dir)) {
-        mkdir($upload_dir, 0777, true);
+  <!-- Template Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8f9fa;
     }
 
-    // Upload picture
-    $picture = $_FILES['picture']['name'];
-    $target_file = $upload_dir . basename($_FILES["picture"]["name"]);
-    move_uploaded_file($_FILES["picture"]["tmp_name"], $target_file);
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+    }
 
-    // Insert data into database
-    $stmt = $connect->prepare("INSERT INTO reports (name, surname, email, phone_number, picture, description, location, report_date, report_time) 
-                                VALUES (:name, :surname, :email, :phone_number, :picture, :description, :location, :report_date, :report_time)");
-    $stmt->bindParam(':name', $name);
-    $stmt->bindParam(':surname', $surname);
-    $stmt->bindParam(':email', $email);
-    $stmt->bindParam(':phone_number', $phone_number);
-    $stmt->bindParam(':picture', $picture);
-    $stmt->bindParam(':description', $description);
-    $stmt->bindParam(':location', $location);
-    $stmt->bindParam(':report_date', $report_date);
-    $stmt->bindParam(':report_time', $report_time);
+    .form-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+    }
 
-    $stmt->execute();
+    .form-content {
+        padding: 40px;
+        flex: 1;
+    }
 
-    echo "Report submitted successfully!";
-}
-?>
+    .form-image {
+        flex: 1;
+        background: url('assets/img/reppol.jpg') no-repeat center center/cover;
+    }
+
+    .form-content h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .form-content label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .form-content input,
+    .form-content textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+    }
+
+    .form-content input[type="submit"] {
+        background: #436850;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .form-content input[type="submit"]:hover {
+        background: #ADBC9F;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1>Ecocycle Solutions</h1>
+      </a>
+
+      <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
+      <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="get-a-quote" href="volunteer.php">Become a Volunteer</a></li>
+        </ul>
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs">
+      <div class="page-header d-flex align-items-center" style="background-image: url('assets/img/repbg.jpg');">
+        <div class="container position-relative">
+          <div class="row d-flex justify-content-center">
+            <div class="col-lg-6 text-center">
+              <h2>Report Pollution</h2>
+              <p>Help us keep our environment clean by reporting pollution incidents using the form below.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav>
+        <div class="container">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li>Report Pollution</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Breadcrumbs -->
+
+    <div class="form-container">
+      <div class="form-card">
+        <div class="form-image"></div>
+        <div class="form-content">
+          <h2>Report Pollution Form</h2>
+          <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" enctype="multipart/form-data">
+            <label for="name" class="sr-only">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Name" required>
+            <label for="surname" class="sr-only">Surname:</label>
+            <input type="text" id="surname" name="surname" placeholder="Surname" required>
+            <label for="email" class="sr-only">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <label for="phone_number" class="sr-only">Phone Number:</label>
+            <input type="text" id="phone_number" name="phone_number" placeholder="Phone Number" required>
+            <label for="picture" class="sr-only">Picture:</label>
+            <input type="file" id="picture" name="picture">
+            <label for="description" class="sr-only">Description:</label>
+            <textarea id="description" name="description" rows="4" placeholder="Description"></textarea>
+            <label for="location" class="sr-only">Location:</label>
+            <input type="text" id="location" name="location" placeholder="Location">
+            <label for="report_date" class="sr-only">Report Date:</label>
+            <input type="date" id="report_date" name="report_date" required>
+            <label for="report_time" class="sr-only">Report Time:</label>
+            <input type="time" id="report_time" name="report_time" required>
+            <input type="submit" value="Submit">
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-info">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span>Ecocycle Solutions</span>
+          </a>
+          <p>EcoCycle Solutions is your trusted partner in sustainable living. Our platform is dedicated to providing innovative eco-friendly solutions that empower individuals and communities to make positive environmental changes.</p>
+          <div class="social-links d-flex mt-4">
+            <a href="https://twitter.com/?lang=en" class="twitter"><i class="bi bi-twitter"></i></a>
+            <a href="https://www.facebook.com/" class="facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/" class="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://mk.linkedin.com/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Donate</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-6 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Sustainable Solutions</a></li>
+            <li><a href="#">Recycling Programs</a></li>
+            <li><a href="#">Waste Management</a></li>
+            <li><a href="#">Eco-friendly Products</a></li>
+            <li><a href="#">Community Initiatives</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-12 footer-contact text-center text-md-start">
+          <h4>Contact Us</h4>
+          <p>
+            123 Green Street <br>
+            Eco City, EC1 1AA<br>
+            United Kingdom <br><br>
+            <strong>Phone:</strong> +44 1234 567890<br>
+            <strong>Email:</strong> info@ecocycle.com<br>
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container mt-4">
+      <div class="copyright">
+        &copy; Copyright <strong><span>Ecocycle Solutions</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/ -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
 
 </body>
+
 </html>

@@ -68,7 +68,7 @@
 
         .form-image {
             flex: 1;
-            background: url('assets/img/reppol.jpg') no-repeat center center/cover;
+            background: url('assets/img/volunteerbg.jpeg') no-repeat center center/cover;
         }
 
         .form-content h2 {
