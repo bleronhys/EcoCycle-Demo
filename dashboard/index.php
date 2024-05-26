@@ -38,12 +38,6 @@
 <body class="g-sidenav-show   bg-gray-100">
   <div class="min-height-300 position-absolute w-100" style="background-color: #436850;"></div>
   <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4 " id="sidenav-main">
-  <div class="sidenav-header">
-        <a class="navbar-brand m-0" href="https://demos.creative-tim.com/argon-dashboard/pages/dashboard.html" target="_blank">
-            
-            <span class="ms-1 font-weight-bold">ADMIN DASHBOARD</span>
-        </a>
-    </div>
     <hr class="horizontal dark mt-0">
     <div class="collapse navbar-collapse w-auto " id="sidenav-collapse-main">
         <ul class="navbar-nav">

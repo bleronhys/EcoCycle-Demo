@@ -19,38 +19,34 @@
     /* Custom styles for the table */
     .table {
         width: 100%;
-        margin: 20px 0;
-        color: #212529;
-        background-color: white;
-        border-radius: 10px;
-        border-collapse: separate;
+        margin: 20px 0; /* Add margin to the top and bottom */
+        color: #053B50;
+        font-weight:700;
+        background-color: #ADBC9F; /* Set background color to white */
+        opacity: 1;
+        border-radius: 10px; /* Adjust as needed */
+        border-collapse: separate; /* Separate border spacing */
         border-spacing: 0;
         overflow: hidden;
-        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1); /* Add shadow for depth */
     }
 
     .table th,
     .table td {
-        padding: 1rem;
-        vertical-align: middle;
-        border: none;
+        padding: 1rem; /* Increase padding for better spacing */
+        vertical-align: middle; /* Align content vertically center */
+        border: none; /* Remove default border */
         position: relative;
     }
 
     .table thead th {
-        background-color: #f0f0f0;
+        background-color: rgba(70, 124, 80, 0.6); /* Background color for table header */
         font-weight: 600;
         text-transform: uppercase;
-        color: #555;
+        color: #fff; /* Header text color */
     }
 
-    .table tbody tr:nth-child(even) {
-        background-color: #f9f9f9;
-    }
-
-    .table tbody tr:hover {
-        background-color: rgba(0, 0, 0, 0.03);
-    }
+  
 
     .table tbody td::before {
         content: "";
@@ -59,27 +55,22 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(255, 255, 255, 0.1);
+        background-color: #ADBC9F; /* Overlay effect */
+        color: #fff;
         z-index: 1;
         opacity: 0;
         transition: opacity 0.3s ease;
     }
+    thead{
+        border-radius: 35px;
+    }
 
     .table tbody tr:hover td::before {
-        opacity: 1;
+        opacity: 0; /* Show overlay on hover */
     }
 
     .table tbody+tbody {
         border-top: 2px solid #dee2e6;
-    }
-
-    .table-caption {
-        caption-side: top;
-        text-align: center;
-        font-size: 18px;
-        color: white;
-        text-transform: uppercase;
-        margin-bottom: 10px;
     }
     </style>
 </head>
@@ -88,11 +79,7 @@
 <body class="g-sidenav-show bg-gray-100">
     <div class="min-height-300 bg-primary position-absolute w-100"></div>
     <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4" id="sidenav-main">
-    <div class="sidenav-header">
-        <a class="navbar-brand m-0" href="https://demos.creative-tim.com/argon-dashboard/pages/dashboard.html" target="_blank">
-            <span class="ms-1 font-weight-bold">ADMIN DASHBOARD</span>
-        </a>
-    </div>
+    
         <hr class="horizontal dark mt-0">
         <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main">
             <ul class="navbar-nav">
