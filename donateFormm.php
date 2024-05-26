@@ -29,7 +29,6 @@
     <style>
       body{
         height: 2100px;
-        background-color: #12372A;
       }
 .cardDonate {
     display: flex;
@@ -144,6 +143,7 @@
   transition: all 0.5s ease-in-out !important ;
 } 
 
+
 </style>
 
 
@@ -152,7 +152,7 @@
 <body>
 
         <!-- ======= Header ======= -->
- <header id="header" class="header d-flex align-items-center fixed-top">
+ <header id="header" class="header d-flex align-items-center fixed-top" style="background-color: rgba(52, 78, 65, 0.9);'">
   <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
     <a href="index.php" class="logo d-flex align-items-center">
@@ -175,7 +175,7 @@
 </header><!-- End Header -->
 <!-- End Header -->
 
-<div class="mainscreen" data-aos="fade-up" style="margin-top: 100px;">
+<div class="mainscreen" data-aos="fade-up" style="margin-top: 130px;">
     <div class="cardDonate">
     <div class="leftside">
         <!-- <img src="assets/img/tree.png" class="product" alt="Tree"> -->

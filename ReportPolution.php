@@ -146,7 +146,7 @@
     <div class="breadcrumbs">
       <div class="page-header d-flex align-items-center" style="background-image: url('assets/img/repbg.jpg');">
         <div class="container position-relative">
-          <div class="row d-flex justify-content-center">
+          <div class="row d-flex justify-content-center" >
             <div class="col-lg-6 text-center">
               <h2>Report Pollution</h2>
               <p>Help us keep our environment clean by reporting pollution incidents using the form below.</p>
@@ -164,8 +164,8 @@
       </nav>
     </div><!-- End Breadcrumbs -->
 
-    <div class="form-container h-100">
-      <div class="form-card">
+    <div class="form-container h-100" >
+      <div class="form-card" style="border-radius: 35px;">
         <div class="form-image"></div>
         <div class="form-content">
           <h2>Report Pollution Form</h2>

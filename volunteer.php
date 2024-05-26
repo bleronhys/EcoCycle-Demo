@@ -123,6 +123,12 @@
   transition: all 0.5s ease-in-out !important ;
 } 
 
+@media only screen and (max-width: 600px) {
+      .form-image{
+        display: none;
+      }
+    }
+
     </style>
 
 
