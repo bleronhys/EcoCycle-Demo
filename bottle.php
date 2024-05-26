@@ -182,82 +182,84 @@
     </div><!-- End Breadcrumbs -->
 
     <?php
-    // Include config file
-    require_once 'config.php';
+// Include config file
+require_once 'config.php';
 
-    // Define variables and initialize with empty values
-    $name = $surname = $email = $bottle_type = $bottle_size = $num_bottles = "";
-    $name_err = $surname_err = $email_err = "";
+// Define variables and initialize with empty values
+$name = $surname = $email = $bottle_type = $bottle_size = $num_bottles = "";
+$name_err = $surname_err = $email_err = "";
 
-    // Processing form data when form is submitted
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        // Validate name
-        if (empty(trim($_POST["name"]))) {
-            $name_err = "Please enter your name.";
-        } else {
-            $name = trim($_POST["name"]);
-        }
-
-        // Validate surname
-        if (empty(trim($_POST["surname"]))) {
-            $surname_err = "Please enter your surname.";
-        } else {
-            $surname = trim($_POST["surname"]);
-        }
-
-        // Validate email
-        if (empty(trim($_POST["email"]))) {
-            $email_err = "Please enter your email.";
-        } else {
-            $email = trim($_POST["email"]);
-        }
-
-        // Check input errors before inserting into database
-        if (empty($name_err) && empty($surname_err) && empty($email_err)) {
-            // Prepare an insert statement
-            $sql = "INSERT INTO bottles (Name, Surname, Email, Bottle_Type, Bottle_Size, Number_of_Bottles, Earnings) 
-                    VALUES (:name, :surname, :email, :bottle_type, :bottle_size, :num_bottles, :earnings)";
-
-            if ($stmt = $connect->prepare($sql)) {
-                // Bind variables to the prepared statement as parameters
-                $stmt->bindParam(":name", $param_name);
-                $stmt->bindParam(":surname", $param_surname);
-                $stmt->bindParam(":email", $param_email);
-                $stmt->bindParam(":bottle_type", $param_bottle_type);
-                $stmt->bindParam(":bottle_size", $param_bottle_size);
-                $stmt->bindParam(":num_bottles", $param_num_bottles);
-                $stmt->bindParam(":earnings", $param_earnings);
-
-                // Set parameters
-                $param_name = $name;
-                $param_surname = $surname;
-                $param_email = $email;
-                $param_bottle_type = $_POST["bottle_type"];
-                $param_bottle_size = $_POST["bottle_size"];
-                $param_num_bottles = $_POST["num_bottles"];
-
-                // Calculate earnings
-                $price_per_bottle = 0.5;
-                $param_earnings = $param_num_bottles * $price_per_bottle;
-
-                // Attempt to execute the prepared statement
-                if ($stmt->execute()) {
-                    // Redirect to thank you page
-                    header("location: thank_you.php");
-                    exit();
-                } else {
-                    echo "Something went wrong. Please try again later.";
-                }
-
-                // Close statement
-                unset($stmt);
-            }
-        }
-
-        // Close connection
-        unset($connect);
+// Processing form data when form is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Validate name
+    if (empty(trim($_POST["name"]))) {
+        $name_err = "Please enter your name.";
+    } else {
+        $name = trim($_POST["name"]);
     }
-    ?>
+
+    // Validate surname
+    if (empty(trim($_POST["surname"]))) {
+        $surname_err = "Please enter your surname.";
+    } else {
+        $surname = trim($_POST["surname"]);
+    }
+
+    // Validate email
+    if (empty(trim($_POST["email"]))) {
+        $email_err = "Please enter your email.";
+    } else {
+        $email = trim($_POST["email"]);
+    }
+
+    // Check input errors before inserting into database
+    if (empty($name_err) && empty($surname_err) && empty($email_err)) {
+        // Prepare an insert statement
+        $sql = "INSERT INTO bottles (Name, Surname, Email, Bottle_Type, Bottle_Size, Number_of_Bottles, Earnings) 
+                VALUES (:name, :surname, :email, :bottle_type, :bottle_size, :num_bottles, :earnings)";
+
+        if ($stmt = $connect->prepare($sql)) {
+            // Bind variables to the prepared statement as parameters
+            $stmt->bindParam(":name", $param_name);
+            $stmt->bindParam(":surname", $param_surname);
+            $stmt->bindParam(":email", $param_email);
+            $stmt->bindParam(":bottle_type", $param_bottle_type);
+            $stmt->bindParam(":bottle_size", $param_bottle_size);
+            $stmt->bindParam(":num_bottles", $param_num_bottles);
+            $stmt->bindParam(":earnings", $param_earnings);
+
+            // Set parameters
+            $param_name = $name;
+            $param_surname = $surname;
+            $param_email = $email;
+            $param_bottle_type = $_POST["bottle_type"];
+            $param_bottle_size = $_POST["bottle_size"];
+            $param_num_bottles = $_POST["num_bottles"];
+
+            // Calculate earnings
+            $price_per_bottle = 0.5;
+            $param_earnings = $param_num_bottles * $price_per_bottle;
+
+            // Attempt to execute the prepared statement
+            if ($stmt->execute()) {
+                // Redirect to thank you page
+                echo '<script>window.location.href = "http://localhost/ECOCYCLE/SEEUHACK/";</script>';
+
+                exit();
+            } else {
+                echo "Something went wrong. Please try again later.";
+            }
+
+            // Close statement
+            unset($stmt);
+        }
+    }
+
+    // Close connection
+    unset($connect);
+}
+?>
+
 
     <div class="form-container" >
         <div class="form-card" style="border-radius: 35px;">

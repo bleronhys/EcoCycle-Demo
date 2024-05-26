@@ -75,7 +75,8 @@
     }
 
     .form-content input,
-    .form-content textarea {
+    .form-content textarea,
+    .form-content select {
         width: 100%;
         padding: 10px;
         margin-bottom: 20px;
@@ -146,7 +147,7 @@
     <div class="breadcrumbs">
       <div class="page-header d-flex align-items-center" style="background-image: url('assets/img/repbg.jpg');">
         <div class="container position-relative">
-          <div class="row d-flex justify-content-center" >
+          <div class="row d-flex justify-content-center">
             <div class="col-lg-6 text-center">
               <h2>Report Pollution</h2>
               <p>Help us keep our environment clean by reporting pollution incidents using the form below.</p>
@@ -164,8 +165,8 @@
       </nav>
     </div><!-- End Breadcrumbs -->
 
-    <div class="form-container h-100" >
-      <div class="form-card" style="border-radius: 35px;">
+    <div class="form-container h-100">
+      <div class="form-card">
         <div class="form-image"></div>
         <div class="form-content">
           <h2>Report Pollution Form</h2>
@@ -183,7 +184,22 @@
             <label for="description" class="sr-only">Description:</label>
             <textarea id="description" name="description" rows="4" placeholder="Description"></textarea>
             <label for="location" class="sr-only">Location:</label>
-            <input type="text" id="location" name="location" placeholder="Location">
+            <select id="location" name="location" required>
+              <option value="" disabled selected>Select City</option>
+              <?php
+              $cities = [
+                "Skopje", "Bitola", "Kumanovo", "Prilep", "Tetovo", 
+                "Veles", "Ohrid", "Gostivar", "Strumica", "Kavadarci", 
+                "Kočani", "Kičevo", "Struga", "Radoviš", "Gevgelija", 
+                "Debar", "Kriva Palanka", "Sveti Nikole", "Negotino", 
+                "Delčevo", "Vinica", "Probištip", "Berovo", "Kratovo", 
+                "Krusope"
+              ];
+              foreach ($cities as $city) {
+                echo "<option value=\"$city\">$city</option>";
+              }
+              ?>
+            </select>
             <label for="report_date" class="sr-only">Report Date:</label>
             <input type="date" id="report_date" name="report_date" required>
             <label for="report_time" class="sr-only">Report Time:</label>

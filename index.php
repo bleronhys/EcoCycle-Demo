@@ -174,8 +174,7 @@
     <?php
 include_once 'config.php';
 
-// Fetch volunteers from the database
-$stmt = $connect->query("SELECT * FROM volunteer");
+$stmt = $connect->query("SELECT * FROM volunteer ORDER BY id DESC LIMIT 6");
 $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 

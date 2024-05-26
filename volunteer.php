@@ -1,3 +1,66 @@
+<?php
+include_once 'config.php';
+
+// Check if the form is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Retrieve form data
+    $name = $_POST['name'];
+    $surname = $_POST['surname'];
+    $profession = $_POST['profession'];
+    $quote = $_POST['quote'];
+
+    // File upload handling
+    $targetDir = "uploads/";
+    $targetFile = $targetDir . basename($_FILES["image"]["name"]);
+    $uploadOk = 1;
+    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+
+    // Check if file already exists
+    if (file_exists($targetFile)) {
+        $targetFile = $targetDir . uniqid() . '.' . $imageFileType; // Rename file
+    }
+
+    // Check file size
+    if ($_FILES["image"]["size"] > 5000000) { // Adjust the file size limit as needed
+        echo "Sorry, your file is too large.";
+        $uploadOk = 0;
+    }
+
+    // Allow certain file formats
+    $allowedTypes = array('jpg', 'jpeg', 'png', 'gif');
+    if (!in_array($imageFileType, $allowedTypes)) {
+        echo "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
+        $uploadOk = 0;
+    }
+
+    // Check if $uploadOk is set to 0 by an error
+    if ($uploadOk == 0) {
+        echo "Sorry, your file was not uploaded.";
+    // if everything is ok, try to upload file
+    } else {
+        if (move_uploaded_file($_FILES["image"]["tmp_name"], $targetFile)) {
+            // Insert data into the database
+            $stmt = $connect->prepare("INSERT INTO volunteer (name, surname, profession, quote, image) VALUES (:name, :surname, :profession, :quote, :image)");
+            $stmt->bindParam(':name', $name);
+            $stmt->bindParam(':surname', $surname);
+            $stmt->bindParam(':profession', $profession);
+            $stmt->bindParam(':quote', $quote);
+            $stmt->bindParam(':image', $targetFile); // Store the file path in the database
+
+            // Execute the statement
+            if ($stmt->execute()) {
+                // Redirect to the specified URL
+                header("Location: http://localhost/ECOCYCLE/SEEUHACK/");
+                exit(); // Ensure no further code is executed after the redirect
+            } else {
+                echo "Error inserting record.";
+            }
+        } else {
+            echo "Sorry, there was an error uploading your file.";
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -123,12 +186,6 @@
   transition: all 0.5s ease-in-out !important ;
 } 
 
-@media only screen and (max-width: 600px) {
-      .form-image{
-        display: none;
-      }
-    }
-
     </style>
 
 
@@ -185,69 +242,7 @@
       </nav>
     </div><!-- End Breadcrumbs -->
 
-    <?php
-include_once 'config.php';
-
-// Check if the form is submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Retrieve form data
-    $name = $_POST['name'];
-    $surname = $_POST['surname'];
-    $profession = $_POST['profession'];
-    $quote = $_POST['quote'];
-
-    // File upload handling
-    $targetDir = "uploads/";
-    $targetFile = $targetDir . basename($_FILES["image"]["name"]);
-    $uploadOk = 1;
-    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-
-    // Check if file already exists
-    if (file_exists($targetFile)) {
-        $targetFile = $targetDir . uniqid() . '.' . $imageFileType; // Rename file
-    }
-
-    // Check file size
-    if ($_FILES["image"]["size"] > 5000000) { // Adjust the file size limit as needed
-        echo "Sorry, your file is too large.";
-        $uploadOk = 0;
-    }
-
-    // Allow certain file formats
-    $allowedTypes = array('jpg', 'jpeg', 'png', 'gif');
-    if (!in_array($imageFileType, $allowedTypes)) {
-        echo "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
-        $uploadOk = 0;
-    }
-
-    // Check if $uploadOk is set to 0 by an error
-    if ($uploadOk == 0) {
-        echo "Sorry, your file was not uploaded.";
-    // if everything is ok, try to upload file
-    } else {
-        if (move_uploaded_file($_FILES["image"]["tmp_name"], $targetFile)) {
-            echo "The file ". htmlspecialchars( basename( $_FILES["image"]["name"])). " has been uploaded.";
-            
-            // Insert data into the database
-            $stmt = $connect->prepare("INSERT INTO volunteer (name, surname, profession, quote, image) VALUES (:name, :surname, :profession, :quote, :image)");
-            $stmt->bindParam(':name', $name);
-            $stmt->bindParam(':surname', $surname);
-            $stmt->bindParam(':profession', $profession);
-            $stmt->bindParam(':quote', $quote);
-            $stmt->bindParam(':image', $targetFile); // Store the file path in the database
-
-            // Execute the statement
-            if ($stmt->execute()) {
-                echo "Record inserted successfully.";
-            } else {
-                echo "Error inserting record.";
-            }
-        } else {
-            echo "Sorry, there was an error uploading your file.";
-        }
-    }
-}
-?>
+    
 
 <!DOCTYPE html>
 <html>
