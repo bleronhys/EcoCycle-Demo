@@ -84,7 +84,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <style>
       body{
-        height: 2100px;
         background-color: #12372A;
       }
 .cardDonate {
@@ -206,7 +205,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!-- ======= Header ======= -->
 <header id="header" class="header d-flex align-items-center fixed-top">
   <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
-    <a href="index.php" class="logo d-flex align-items-center">
+    <a href="../SEEUHACK/index.php" class="logo d-flex align-items-center">
       <h1>Ecocycle Solutions</h1>
     </a>
     <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
@@ -216,7 +215,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <li><a href="index.php">Home</a></li>
         <li><a href="services.html" class="active">Services</a></li>
         <li><a href="pricing.html">Donate</a></li>
-        <li><a href="contact.html">Contact</a></li>
         <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
         <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
       </ul>

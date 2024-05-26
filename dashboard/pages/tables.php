@@ -20,8 +20,10 @@
     .table {
         width: 100%;
         margin: 20px 0; /* Add margin to the top and bottom */
-        color: #212529;
-        background-color: white; /* Set background color to white */
+        color: #053B50;
+        font-weight:700;
+        background-color: #ADBC9F; /* Set background color to white */
+        opacity: 1;
         border-radius: 10px; /* Adjust as needed */
         border-collapse: separate; /* Separate border spacing */
         border-spacing: 0;
@@ -38,19 +40,13 @@
     }
 
     .table thead th {
-        background-color: #f0f0f0; /* Background color for table header */
+        background-color: rgba(70, 124, 80, 0.6); /* Background color for table header */
         font-weight: 600;
         text-transform: uppercase;
-        color: #555; /* Header text color */
+        color: #fff; /* Header text color */
     }
 
-    .table tbody tr:nth-child(even) {
-        background-color: #f9f9f9; /* Alternate row background color */
-    }
-
-    .table tbody tr:hover {
-        background-color: rgba(0, 0, 0, 0.03); /* Hover effect */
-    }
+  
 
     .table tbody td::before {
         content: "";
@@ -59,14 +55,18 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(255, 255, 255, 0.1); /* Overlay effect */
+        background-color: #ADBC9F; /* Overlay effect */
+        color: #fff;
         z-index: 1;
         opacity: 0;
         transition: opacity 0.3s ease;
     }
+    thead{
+        border-radius: 35px;
+    }
 
     .table tbody tr:hover td::before {
-        opacity: 1; /* Show overlay on hover */
+        opacity: 0; /* Show overlay on hover */
     }
 
     .table tbody+tbody {

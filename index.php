@@ -110,7 +110,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
-      <a href="index.html" class="logo d-flex align-items-center">
+      <a href="../SEEUHACK/index.php" class="logo d-flex align-items-center">
         <h1>Ecocycle Solutions</h1>
       </a>
 
@@ -121,7 +121,6 @@
     <li><a href="index.php" class="active">Home</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="pricing.html">Donate</a></li>
-    <li><a href="contact.html">Contact</a></li>
     <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
     <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
 </ul>
