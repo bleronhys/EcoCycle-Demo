@@ -5263,6 +5263,7 @@ fieldset:disabled .btn {
 .card-img-top,
 .card-img-bottom {
   width: 100%;
+  background-size: ;
 }
 
 .card-img,
@@ -10580,7 +10581,7 @@ fieldset:disabled .btn {
 }
 
 .bg-primary {
-  background-color: #5e72e4 !important;
+  background-color: #436850 !important;
 }
 
 .bg-secondary {
