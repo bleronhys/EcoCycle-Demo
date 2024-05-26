@@ -37,13 +37,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             align-items: center;
             background: url('https://example.com/path-to-your-background-image.jpg') no-repeat center center fixed;
             background-size: cover;
+            background-color: #436850;
         }
 
         .card {
-            border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 35px;
+            box-shadow: 25px 25px 15px rgba(0, 0, 0, 0.2);
             width: 100%;
             max-width: 400px;
+            background-color: #ADBC9F;
         }
 
         .card-body {
@@ -54,26 +56,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             color: red;
             margin-bottom: 15px;
         }
+        #btn{
+            background-color: rgba(45, 85, 80, 1);
+        }
+        #btn:hover{
+            background-color: rgba(45, 85, 80, 0.8);
+            transition: all 0.4s ease-in-out;
+        }
+        .form-control::placeholder{
+           color: black;
+        }  
+
+
     </style>
 </head>
 <body>
     
     <div class="card">
         <div class="card-body">
-            <h4 class="card-title text-center">Admin Login</h4>
+            <h4 class="card-title text-center text-black font-weight-bold">Admin Login</h4>
             <?php if(isset($error)) { ?>
                 <p class="error"><?php echo $error; ?></p>
             <?php } ?>
             <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
                 <div class="form-group">
-                    <label for="username">Username:</label>
-                    <input type="text" class="form-control" id="username" name="username">
+                    <label for="username"></label>
+                    <input type="text" class="form-control" placeholder="Username" id="username" name="username" style="border-radius: 15px; ">
                 </div>
                 <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" class="form-control" id="password" name="password">
+                    <label for="password"></label>
+                    <input type="password" class="form-control" placeholder="Password" id="password" name="password" style="border-radius: 15px;">
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <button type="submit" id="btn" class="btn btn-block text-white" style="border-radius: 15px;margin-top:35px;">Login</button>
             </form>
         </div>
     </div>
