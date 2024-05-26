@@ -208,6 +208,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <li><a href="index.php">Home</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="pricing.html">Donate</a></li>
+          <li><a href="bottle.php">Recycle</a></li>
     <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
     <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
         </ul>
@@ -225,8 +226,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="container position-relative">
           <div class="row d-flex justify-content-center">
             <div class="col-lg-6 text-center">
-              <h2>Feedback</h2>
-              <p>In our feedback section, we value your thoughts and opinions. Your feedback is integral to our continuous improvement and ensures that we deliver the best possible experience to our customers. Whether you have suggestions for improvement, praise for our services, or any concerns to address, we welcome them all.</p>
+              <h2>Volunteer</h2>
+              <p>
+Volunteers are the unsung heroes of our communities, dedicating their time, energy, and skills to make a positive impact without expecting anything in return. Their contributions are invaluable, spanning across various sectors such as healthcare, education, environmental conservation, and social services. Volunteers bring hope and support to those in need, foster a sense of community, and often drive significant social change. Their selfless acts not only improve the lives of others but also enrich their own, providing a sense of fulfillment and purpose. In a world that often feels fragmented, volunteers remind us of the power of kindness and collective action.</p>
             </div>
           </div>
         </div>

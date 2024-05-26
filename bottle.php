@@ -147,7 +147,7 @@
           <li><a href="index.php">Home</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="pricing.html">Donate</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bottle.php">Recycle</a></li>
           <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
           <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
         </ul>
@@ -165,8 +165,8 @@
         <div class="container position-relative">
           <div class="row d-flex justify-content-center">
             <div class="col-lg-6 text-center">
-              <h2>Feedback</h2>
-              <p>In our feedback section, we value your thoughts and opinions. Your feedback is integral to our continuous improvement and ensures that we deliver the best possible experience to our customers. Whether you have suggestions for improvement, praise for our services, or any concerns to address, we welcome them all.</p>
+              <h2>Recycling</h2>
+              <p>Recycling is crucial for preserving our planet. It reduces waste, conserves natural resources, and decreases pollution. By reusing materials like paper, plastic, and metal, we minimize the need for new raw materials, saving energy and reducing greenhouse gas emissions. Recycling helps protect ecosystems and supports a sustainable future for generations to come.</p>
             </div>
           </div>
         </div>

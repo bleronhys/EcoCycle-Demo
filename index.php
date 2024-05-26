@@ -39,7 +39,6 @@
 
 
   <style>
-    
    #main1 {
   text-align: center;
   padding: 100px 20px;
@@ -121,6 +120,7 @@
     <li><a href="index.php" class="active">Home</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="pricing.html">Donate</a></li>
+    <li><a href="bottle.php">Recycle</a></li>
     <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
     <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
 </ul>
@@ -404,7 +404,7 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="container">
       <div class="row gy-4">
         <div class="col-lg-5 col-md-12 footer-info">
-          <a href="index.html" class="logo d-flex align-items-center">
+          <a href="index.php" class="logo d-flex align-items-center">
             <span>Ecocycle Solutions</span>
           </a>
           <p>EcoCycle Solutions is your trusted partner in sustainable living. Our platform is dedicated to providing innovative eco-friendly solutions that empower individuals and communities to make positive environmental changes.</p>

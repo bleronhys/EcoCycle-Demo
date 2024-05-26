@@ -62,7 +62,7 @@
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                         <i class="ni ni-credit-card text-success text-sm opacity-10"></i>
                     </div>
-                    <span class="nav-link-text ms-1">Bottle</span>
+                    <span class="nav-link-text ms-1">Bottles</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -115,7 +115,7 @@
                     </h5>
                     <p class="mb-0">
                       <span class="text-success text-sm font-weight-bolder">+7.5%</span>
-                      since last month
+                      <br>since last month
                     </p>
                   </div>
                 </div>
@@ -140,7 +140,7 @@
                     </h5>
                     <p class="mb-0">
                       <span class="text-success text-sm font-weight-bolder">+3%</span>
-                      since last week
+                      <br>since last week
                     </p>
                   </div>
                 </div>
@@ -165,7 +165,7 @@
                     </h5>
                     <p class="mb-0">
                       <span class="text-success text-sm font-weight-bolder">+2%</span>
-                      since last quarter
+                      <br>since last quarter
                     </p>
                   </div>
                 </div>
@@ -189,7 +189,7 @@
                       $91,430
                     </h5>
                     <p class="mb-0">
-                      <span class="text-success text-sm font-weight-bolder">+5%</span> than last month
+                      <span class="text-success text-sm font-weight-bolder">+5%</span><br> than last month
                     </p>
                   </div>
                 </div>
@@ -272,7 +272,7 @@
           <div class="card ">
             <div class="card-header pb-0 p-3">
               <div class="d-flex justify-content-between">
-                <h6 class="mb-2">Sales by Country</h6>
+                <h6 class="mb-2"></h6>
               </div>
             </div>
             <div class="table-responsive">
