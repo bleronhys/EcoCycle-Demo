@@ -1,43 +1,60 @@
 <?php
 include_once 'config.php';
 
+$errors = [];
+
 // Check if the form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Retrieve form data
-    $name = $_POST['name'];
-    $surname = $_POST['surname'];
-    $profession = $_POST['profession'];
-    $quote = $_POST['quote'];
+    $name = trim($_POST['name'] ?? '');
+    $surname = trim($_POST['surname'] ?? '');
+    $profession = trim($_POST['profession'] ?? '');
+    $quote = trim($_POST['quote'] ?? '');
 
     // File upload handling
     $targetDir = "uploads/";
-    $targetFile = $targetDir . basename($_FILES["image"]["name"]);
+    $originalName = $_FILES["image"]["name"] ?? '';
+    $targetFile = '';
     $uploadOk = 1;
-    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+    $imageFileType = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
 
-    // Check if file already exists
-    if (file_exists($targetFile)) {
-        $targetFile = $targetDir . uniqid() . '.' . $imageFileType; // Rename file
+    if ($name === '' || $surname === '' || $profession === '' || $quote === '') {
+        $errors[] = "Please complete every required field.";
+        $uploadOk = 0;
     }
 
     // Check file size
-    if ($_FILES["image"]["size"] > 5000000) { // Adjust the file size limit as needed
-        echo "Sorry, your file is too large.";
+    if (!isset($_FILES["image"]) || $_FILES["image"]["error"] !== UPLOAD_ERR_OK) {
+        $errors[] = "Please upload a volunteer photo.";
+        $uploadOk = 0;
+    } elseif ($_FILES["image"]["size"] > 5000000) {
+        $errors[] = "Sorry, your file is too large.";
         $uploadOk = 0;
     }
 
     // Allow certain file formats
     $allowedTypes = array('jpg', 'jpeg', 'png', 'gif');
     if (!in_array($imageFileType, $allowedTypes)) {
-        echo "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
+        $errors[] = "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
+        $uploadOk = 0;
+    }
+
+    if ($uploadOk && !getimagesize($_FILES["image"]["tmp_name"])) {
+        $errors[] = "The uploaded file is not a valid image.";
+        $uploadOk = 0;
+    }
+
+    if ($uploadOk && (!isset($connect) || !($connect instanceof PDO))) {
+        $errors[] = "Database is not configured, so this demo submission cannot be saved.";
         $uploadOk = 0;
     }
 
     // Check if $uploadOk is set to 0 by an error
     if ($uploadOk == 0) {
-        echo "Sorry, your file was not uploaded.";
+        // Errors are shown in the form below.
     // if everything is ok, try to upload file
     } else {
+        $targetFile = $targetDir . uniqid('volunteer_', true) . '.' . $imageFileType;
         if (move_uploaded_file($_FILES["image"]["tmp_name"], $targetFile)) {
             // Insert data into the database
             $stmt = $connect->prepare("INSERT INTO volunteer (name, surname, profession, quote, image) VALUES (:name, :surname, :profession, :quote, :image)");
@@ -50,13 +67,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Execute the statement
             if ($stmt->execute()) {
                 // Redirect to the specified URL
-                header("Location: http://localhost/ECOCYCLE/SEEUHACK/");
+                header("Location: index.php");
                 exit(); // Ensure no further code is executed after the redirect
             } else {
-                echo "Error inserting record.";
+                $errors[] = "Error saving your volunteer profile.";
             }
         } else {
-            echo "Sorry, there was an error uploading your file.";
+            $errors[] = "Sorry, there was an error uploading your file.";
         }
     }
 }
@@ -256,6 +273,13 @@ Volunteers are the unsung heroes of our communities, dedicating their time, ener
             <div class="form-image"></div>
             <div class="form-content">
                 <h2>Volunteer Form</h2>
+                <?php if (!empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <?php foreach ($errors as $error): ?>
+                            <div><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
                 <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" enctype="multipart/form-data">
                     <label for="name" class="sr-only">Name:</label>
                     <input type="text" id="name" name="name" placeholder="Name" required>

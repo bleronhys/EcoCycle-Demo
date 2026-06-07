@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+
+.vscode/
+.idea/
+
+Thumbs.db
+Desktop.ini
+
+*.log
+*.tmp
+
+uploads/*
+!uploads/.gitkeep

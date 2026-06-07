@@ -1,56 +1,37 @@
 <?php
-include 'config.php';
+$errors = [];
+$success_message = '';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST['name'] ?? '');
+    $surname = trim($_POST['surname'] ?? '');
+    $card_number = preg_replace('/\D+/', '', $_POST['card_number'] ?? '');
+    $card_type = trim($_POST['card_type'] ?? '');
+    $exp_date = trim($_POST['exp_date'] ?? '');
+    $cvv = trim($_POST['cvv'] ?? '');
 
-    $name = isset($_POST['name']) ? trim($_POST['name']) : '';
-    $surname = isset($_POST['surname']) ? trim($_POST['surname']) : '';
-    $card_number = isset($_POST['card_number']) ? trim($_POST['card_number']) : '';
-    $card_type = isset($_POST['card_type']) ? trim($_POST['card_type']) : '';
-    $exp_date = isset($_POST['exp_date']) ? trim($_POST['exp_date']) : '';
-    $cvv = isset($_POST['cvv']) ? trim($_POST['cvv']) : '';
-
-    $errors = [];
-
-    if (empty($name)) {
+    if ($name === '') {
         $errors[] = "Name is required";
     }
-    if (empty($surname)) {
+    if ($surname === '') {
         $errors[] = "Surname is required";
     }
-    if (empty($card_number)) {
-        $errors[] = "Card Number is required";
+    if (strlen($card_number) < 12) {
+        $errors[] = "Use a valid demo card number.";
     }
-    if (empty($card_type)) {
-        $errors[] = "Card Type is required";
+    if ($card_type === '') {
+        $errors[] = "Card type is required";
     }
-    if (empty($exp_date)) {
-        $errors[] = "Expiry Date is required";
+    if ($exp_date === '') {
+        $errors[] = "Expiry date is required";
     }
-    if (empty($cvv)) {
-        $errors[] = "CVV is required";
+    if (!preg_match('/^\d{3,4}$/', $cvv)) {
+        $errors[] = "Use a valid demo CVV.";
     }
 
     if (empty($errors)) {
-        $sql = "INSERT INTO donate (name, surname, card_number, card_type, exp_date, cvv) 
-                VALUES (:name, :surname, :card_number, :card_type, :exp_date, :cvv)";
-        $stmt = $connect->prepare($sql);
-        
-        $stmt->bindParam(':name', $name);
-        $stmt->bindParam(':surname', $surname);
-        $stmt->bindParam(':card_number', $card_number);
-        $stmt->bindParam(':card_type', $card_type);
-        $stmt->bindParam(':exp_date', $exp_date);
-        $stmt->bindParam(':cvv', $cvv);
-
-        if ($stmt->execute()) {
-            $success_message = "Thank you for your donation!";
-            echo '<script type="text/javascript">';
-            echo 'alert("Thank you for your donation!");';
-            echo '</script>';
-        } else {
-            $errors[] = "There was an error processing your donation.";
-        }
+        $lastFour = substr($card_number, -4);
+        $success_message = "Demo pledge received. No payment was charged or stored. Card ending {$lastFour} was used only for validation.";
     }
 }
 ?>
@@ -60,8 +41,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Ecocycle Solutions</title>
-  <meta content="" name="description">
+  <title>Demo Donation | EcoCycle Solutions</title>
+  <meta content="Submit a demo donation pledge for the EcoCycle Solutions portfolio project. No payment is charged or stored." name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
@@ -232,24 +213,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php if (!empty($errors)): ?>
             <div class="alert alert-danger">
                 <?php foreach ($errors as $error): ?>
-                    <p><?php echo $error; ?></p>
+                    <p><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
 
         <?php if (!empty($success_message)): ?>
             <div class="alert alert-success">
-                <p><?php echo $success_message; ?></p>
+                <p><?php echo htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8'); ?></p>
             </div>
         <?php endif; ?>
 
-        <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
+        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>" method="post">
             <br><br>
             <h1></h1>
-            <h2>Payment Information</h2>
+            <h2>Demo Donation Pledge</h2>
+            <p class="text-muted">Portfolio demo only. Do not enter real payment details.</p>
             <input type="text" class="inputbox" name="name" placeholder="Name" required>
             <input type="text" class="inputbox" name="surname" placeholder="Surname" required>
-            <input type="number" class="inputbox" name="card_number" id="card_number" placeholder="Card Number" required>
+            <input type="text" inputmode="numeric" class="inputbox" name="card_number" id="card_number" placeholder="Demo Card Number" required>
             <select class="inputbox" name="card_type" id="card_type" required>
                 <option value="">--Select a Card Type--</option>
                 <option value="Visa">Visa</option>

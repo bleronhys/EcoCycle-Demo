@@ -1,3 +1,20 @@
+<?php
+include_once 'config.php';
+
+function e($value) {
+  return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+$volunteers = [];
+if (isset($connect) && $connect instanceof PDO) {
+  try {
+    $stmt = $connect->query("SELECT * FROM volunteer ORDER BY id DESC LIMIT 6");
+    $volunteers = $stmt->fetchAll();
+  } catch (PDOException $e) {
+    error_log('Unable to load volunteers: ' . $e->getMessage());
+  }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,9 +22,9 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Ecocycle Solutions</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>EcoCycle Solutions | Recycling, Reporting & Community Action</title>
+  <meta content="EcoCycle Solutions is a portfolio-ready environmental platform for reporting pollution, supporting recycling, donations, and volunteer-led sustainability projects." name="description">
+  <meta content="EcoCycle Solutions, recycling platform, pollution reporting, environmental volunteering, sustainability" name="keywords">
 
   <!-- Favicons -->
   <link href="Eco Style (1).png" rel="icon">
@@ -29,39 +46,51 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- =======================================================
-  * Template Name: Logis
-  * Template URL: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/
-  * Updated: Mar 17 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-
-
   <style>
    #main1 {
   text-align: center;
   padding: 100px 20px;
   background: url('mainPHoto1.jpg');
   background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   height: 100vh;
   color: #FBFADA !important;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+#main1:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 55, 42, 0.88), rgba(18, 55, 42, 0.48));
+}
+#main1 > * {
+  position: relative;
+  z-index: 1;
 }
 #header ul li a, h1{
   color: #FBFADA !important;
 }
 
 #h1 {
-  font-size: 3em;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  max-width: 900px;
   margin-bottom: 20px;
   color: #FBFADA;
-  margin-top: 200px;
+  margin-top: 0;
+  line-height: .95;
+  letter-spacing: 0;
 }
 
 #p {
-  font-size: 1.2em;
+  font-size: clamp(1rem, 2vw, 1.25rem);
   margin-bottom: 40px;
   color: #FBFADA;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .email-signup {
@@ -100,6 +129,13 @@
   background-color: #436850 !important;
   transition: all 0.5s ease-in-out !important ;
 } 
+@media (max-width: 768px) {
+  #main1 {
+    height: auto;
+    min-height: 92vh;
+    padding: 150px 24px 80px;
+  }
+}
   </style>
 </head>
 
@@ -109,7 +145,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
-      <a href="../SEEUHACK/index.php" class="logo d-flex align-items-center">
+      <a href="index.php" class="logo d-flex align-items-center" aria-label="EcoCycle Solutions home">
         <h1>Ecocycle Solutions</h1>
       </a>
 
@@ -122,7 +158,7 @@
     <li><a href="pricing.html">Donate</a></li>
     <li><a href="bottle.php">Recycle</a></li>
     <li><a class="get-a-quote" href="volunteer.php" style="background-color: #12372A;border-radius: 25px 25px 25px 25px;">Become a Volunteer</a></li>
-    <li><a href="AdminSignup.php"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
+    <li><a href="AdminSignup.php" aria-label="Admin login"><i class="fa-solid fa-user-tie fa-2xl" style="color: #A1DD70;font-size:25px;"></i></a></li>
 </ul>
  </nav><!-- .navbar -->
  </div>
@@ -131,12 +167,12 @@
 
 
   <main id="main1">
-        <h1 id="h1">Building Next Gen Ecosystem</h1>
-        <p id="p">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        <h1 id="h1">Building Cleaner Cities With Community Action</h1>
+        <p id="p">Report pollution, recycle plastic, support local sustainability projects, and join volunteers working toward healthier neighborhoods across North Macedonia.</p>
         <div class="email-signup">
             
-        <a href="http://localhost/ECOCYCLE/SEEUHACK/ReportPolution.php">
-  <button>Report Polution</button>
+        <a href="ReportPolution.php">
+  <button>Report Pollution</button>
 </a>
 
         </div>
@@ -156,7 +192,7 @@
 
         <div class="row gy-4">
           <div class="col-lg-6 position-relative align-self-start order-lg-last order-first mb-sm-1">
-            <img src="assets/img/thumbnail.jpg" class="img-fluid" alt="" style="border-radius: 25px 25px;">
+            <img src="assets/img/thumbnail.jpg" class="img-fluid" alt="Volunteers cleaning a natural area" style="border-radius: 25px 25px;">
             <a href="https://www.youtube.com/watch?v=Gv9EkUXPHBo" class="glightbox play-btn"></a>
           </div>
           <div class="col-lg-6 content order-last  order-lg-first mt-sm-0">
@@ -170,13 +206,6 @@
       </div>
     </section><!-- End About Us Section -->
 
-    <?php
-include_once 'config.php';
-
-$stmt = $connect->query("SELECT * FROM volunteer ORDER BY id DESC LIMIT 6");
-$volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
-
 <!-- ======= Our Volunteer Section ======= -->
 <section id="team" class="team pt-0">
     <div class="container" data-aos="fade-up">
@@ -185,24 +214,34 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <h2>Our Volunteers</h2>
         </div>
         <div class="row" data-aos="fade-up" data-aos-delay="100">
+            <?php if (!empty($volunteers)): ?>
             <?php foreach ($volunteers as $volunteer): ?>
             <div class="col-lg-4 col-md-6 d-flex">
                 <div class="member" style="border-radius: 25px 25px;">
-                    <img src="<?php echo $volunteer['image']; ?>" class="img-fluid w-100" alt="" style="border-radius: 25px 25px 0px 0px;">
+                    <img src="<?php echo e($volunteer['image']); ?>" class="img-fluid w-100" alt="<?php echo e($volunteer['name'] . ' ' . $volunteer['surname']); ?>" style="border-radius: 25px 25px 0px 0px;">
                     <div class="member-content">
-                        <h4><?php echo $volunteer['name'] . ' ' . $volunteer['surname']; ?></h4>
-                        <span><?php echo $volunteer['profession']; ?></span>
-                        <p><?php echo $volunteer['quote']; ?></p>
+                        <h4><?php echo e($volunteer['name'] . ' ' . $volunteer['surname']); ?></h4>
+                        <span><?php echo e($volunteer['profession']); ?></span>
+                        <p><?php echo e($volunteer['quote']); ?></p>
                         <div class="social">
-                            <a href="#"><i class="bi bi-twitter"></i></a>
-                            <a href="#"><i class="bi bi-facebook"></i></a>
-                            <a href="#"><i class="bi bi-instagram"></i></a>
-                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                         </div>
                     </div>
                 </div>
             </div><!-- End Team Member -->
             <?php endforeach; ?>
+            <?php else: ?>
+            <div class="col-12">
+              <div class="eco-empty-state">
+                <h3>Volunteer stories are ready to grow.</h3>
+                <p>Connect the demo database or submit the volunteer form to feature community members here.</p>
+                <a href="volunteer.php" class="btn btn-success">Become a Volunteer</a>
+              </div>
+            </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -419,20 +458,20 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="col-lg-2 col-6 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="ReportPolution.php">Report Pollution</a></li>
+            <li><a href="volunteer.php">Volunteer</a></li>
           </ul>
         </div>
   
         <div class="col-lg-2 col-6 footer-links">
           <h4>Our Services</h4>
           <ul>
-            <li><a href="#">Recycling</a></li>
-            <li><a href="#">CO2 Reduction</a></li>
-            <li><a href="#">Youth</a></li>
+            <li><a href="bottle.php">Recycling</a></li>
+            <li><a href="services.html">CO2 Reduction</a></li>
+            <li><a href="volunteer.php">Youth Programs</a></li>
           </ul>
         </div>
   
@@ -443,7 +482,7 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
             Tetovo 22020<br>
             North Macedonia <br><br>
             <strong>Phone:</strong> +389 071-123-123<br>
-            <strong>Email:</strong> info@example.com<br>
+            <strong>Email:</strong> hello@ecocyclesolutions.demo<br>
           </p>
   
         </div>
@@ -454,12 +493,6 @@ $volunteers = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="container mt-4">
       <div class="copyright">
         &copy; Copyright <strong><span>Ecocycle Solutions</span></strong>. All Rights Reserved
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/ -->
       </div>
     </div>
   

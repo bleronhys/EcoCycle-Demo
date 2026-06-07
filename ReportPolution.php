@@ -1,3 +1,61 @@
+<?php
+include_once 'config.php';
+
+$errors = [];
+$successMessage = '';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST['name'] ?? '');
+    $surname = trim($_POST['surname'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $phone_number = trim($_POST['phone_number'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    $location = trim($_POST['location'] ?? '');
+    $report_date = trim($_POST['report_date'] ?? '');
+    $report_time = trim($_POST['report_time'] ?? '');
+    $picture = null;
+
+    if ($name === '' || $surname === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone_number === '' || $location === '' || $report_date === '' || $report_time === '') {
+        $errors[] = 'Please complete all required fields with valid information.';
+    }
+
+    if (isset($_FILES['picture']) && $_FILES['picture']['error'] === UPLOAD_ERR_OK) {
+        $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+        $extension = strtolower(pathinfo($_FILES['picture']['name'], PATHINFO_EXTENSION));
+
+        if ($_FILES['picture']['size'] > 5000000 || !in_array($extension, $allowedTypes) || !getimagesize($_FILES['picture']['tmp_name'])) {
+            $errors[] = 'Please upload a valid JPG, PNG, or GIF image under 5MB.';
+        } else {
+            $picture = 'uploads/' . uniqid('report_', true) . '.' . $extension;
+        }
+    }
+
+    if (empty($errors) && (!isset($connect) || !($connect instanceof PDO))) {
+        $errors[] = 'Database is not configured, so this demo report cannot be saved.';
+    }
+
+    if (empty($errors) && $picture && !move_uploaded_file($_FILES['picture']['tmp_name'], $picture)) {
+        $errors[] = 'The image could not be uploaded. Please try again.';
+        $picture = null;
+    }
+
+    if (empty($errors)) {
+        $stmt = $connect->prepare("INSERT INTO reports (name, surname, email, phone_number, picture, description, location, report_date, report_time) VALUES (:name, :surname, :email, :phone_number, :picture, :description, :location, :report_date, :report_time)");
+        $stmt->execute([
+            ':name' => $name,
+            ':surname' => $surname,
+            ':email' => $email,
+            ':phone_number' => $phone_number,
+            ':picture' => $picture,
+            ':description' => $description,
+            ':location' => $location,
+            ':report_date' => $report_date,
+            ':report_time' => $report_time,
+        ]);
+        $successMessage = 'Thank you. Your pollution report has been submitted for review.';
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +64,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Report Pollution - Ecocycle Solutions</title>
-  <meta content="" name="description">
+  <meta content="Report pollution incidents to EcoCycle Solutions with location, date, details, and optional photo evidence." name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
@@ -170,6 +228,18 @@
         <div class="form-image"></div>
         <div class="form-content">
           <h2>Report Pollution Form</h2>
+          <?php if (!empty($errors)): ?>
+            <div class="alert alert-danger" role="alert">
+              <?php foreach ($errors as $error): ?>
+                <div><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <?php if ($successMessage !== ''): ?>
+            <div class="alert alert-success" role="alert">
+              <?php echo htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8'); ?>
+            </div>
+          <?php endif; ?>
           <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" enctype="multipart/form-data">
             <label for="name" class="sr-only">Name:</label>
             <input type="text" id="name" name="name" placeholder="Name" required>
@@ -300,54 +370,3 @@
 </body>
 
 </html>
-
-<?php
-// Database connection details
-$server = "localhost";
-$username = "root";
-$password = "";
-$dbname = "seeu-hack";
-
-// Create connection
-$conn = new mysqli($server, $username, $password, $dbname);
-
-// Check connection
-if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
-}
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $conn->real_escape_string($_POST['name']);
-    $surname = $conn->real_escape_string($_POST['surname']);
-    $email = $conn->real_escape_string($_POST['email']);
-    $phone_number = $conn->real_escape_string($_POST['phone_number']);
-    $description = $conn->real_escape_string($_POST['description']);
-    $location = $conn->real_escape_string($_POST['location']);
-    $report_date = $conn->real_escape_string($_POST['report_date']);
-    $report_time = $conn->real_escape_string($_POST['report_time']);
-
-    // Handling file upload
-    if (isset($_FILES['picture']) && $_FILES['picture']['error'] == 0) {
-        $target_dir = "uploads/";
-        $target_file = $target_dir . basename($_FILES["picture"]["name"]);
-        if (move_uploaded_file($_FILES["picture"]["tmp_name"], $target_file)) {
-            $picture = $target_file;
-        } else {
-            $picture = null;
-        }
-    } else {
-        $picture = null;
-    }
-
-    $sql = "INSERT INTO reports (name, surname, email, phone_number, picture, description, location, report_date, report_time)
-            VALUES ('$name', '$surname', '$email', '$phone_number', '$picture', '$description', '$location', '$report_date', '$report_time')";
-
-    if ($conn->query($sql) === TRUE) {
-        echo "New record created successfully";
-    } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
-    }
-
-    $conn->close();
-}
-?>
